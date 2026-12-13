@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stream-crypto-engine"
-version = "0.1.1"
+version = "0.1.2.1"
 description = "Zero-disk in-memory streaming file encryption using Argon2id and AES-256-GCM"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -14,12 +14,16 @@ authors = [
 ]
 keywords = ["cryptography", "streaming", "aes-gcm", "argon2id", "security", "zero-disk"]
 classifiers = [
-    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "Topic :: Security :: Cryptography",
-    "Programming Language :: Python :: 3",
+    "Development Status :: 4 - Beta",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security :: Cryptography",
 ]
 
 # Third-party dependencies required by this library
@@ -33,6 +37,10 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/Nwakamma/stream-crypto-engine"
+Documentation = "https://github.com/Nwakamma/stream-crypto-engine#readme"
+"Repository" = "https://github.com/Nwakamma/stream-crypto-engine.git"
+"Bug Tracker" = "https://github.com/Nwakamma/stream-crypto-engine/issues"
+"Changelog" = "https://github.com/Nwakamma/stream-crypto-engine/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

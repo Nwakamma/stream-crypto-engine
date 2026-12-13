@@ -92,3 +92,18 @@ def path_to_bytesio(file_path: Path) -> BytesIO:
     bytes_io_stream = BytesIO(file_bytes)
 
     return bytes_io_stream
+
+def bytesio_to_bytes(stream: BytesIO) -> bytes:
+    """Reads all bytes from a BytesIO stream without altering its position."""
+    current_pos = stream.tell()
+    stream.seek(0)
+    data = stream.getvalue()
+    stream.seek(current_pos)
+    return data
+
+def bytesio_to_path(stream: BytesIO, output_path: Path) -> Path:
+    """Writes a BytesIO stream to a file path and returns the Path."""
+    data = bytesio_to_bytes(stream)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_bytes(data)
+    return output_path

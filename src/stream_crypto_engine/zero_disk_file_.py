@@ -1,11 +1,11 @@
 from pathlib import Path
-from typing import Generator, Tuple
+from functools import lru_cache
+from typing import Generator, Tuple, Any
 from io import BytesIO
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 import io, os, struct
-from magic import magic
 
 
 
@@ -39,12 +39,18 @@ class ZeroDiskFileCipher:
 
         return key.derive(self.password.encode("utf-8"))
 
-    def detect_file_type(self, sample_bytes: bytes) -> str:
+
+
+    @staticmethod
+    def detect_file_type(sample_bytes: bytes) -> str:
         """
         Inspects the first few bytes (magic numbers) to determine file type/MIME.
         Does not rely on file extensions.
         """
-        mime = magic.Magic(mime=True)
+        Magic_ = magic_fallBacks()
+        if Magic_ is None:
+            return "application/octet-stream"
+        mime = Magic_(mime=True)
         detected_type = mime.from_buffer(sample_bytes)
         return detected_type or "application/octet-stream"
 
@@ -192,3 +198,28 @@ class ZeroDiskFileCipher:
 
         exists = bool(restored_data)
         return decrypted_memory_buffer, exists
+
+
+
+
+
+
+@lru_cache(maxsize=1)
+def magic_fallBacks():
+  import platform
+  system = platform.system()
+  try:
+    import magic
+
+    magic_cls = getattr(magic, "Magic", None)
+    if callable(magic_cls):
+      return magic_cls
+
+    if system == "Windows":
+      from magic.magic import Magic as MagicWindows
+
+      return MagicWindows
+  except ImportError:
+    return None
+
+  return None

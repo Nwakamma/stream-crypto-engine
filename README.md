@@ -1,8 +1,9 @@
 # Stream Crypto Engine 🔐⚡
 
-[![PyPI version](https://img.shields.io/pypi/v/stream-crypto-engine.svg?color=blue)](https://pypi.org/project/stream-crypto-engine/)
+[![PyPI version](https://img.shields.io/pypi/v/stream-crypto-engine.svg?color=blue?cacheSeconds=0)](https://pypi.org/project/stream-crypto-engine/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-brightgreen.svg)](https://www.python.org/downloads/)
+[![Downloads](https://img.shields.io/pypi/dm/stream-crypto-engine?color=green?cacheSeconds=0)](https://pypistats.org/packages/stream-crypto-engine)
 
 > **Zero-disk, in-memory chunked streaming file encryption.** Designed to process multi-gigabyte payloads with high throughput, tight memory bounds (< 20 MB RAM), and authenticated payload integrity.
 
